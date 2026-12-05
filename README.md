@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/icon.png" width="112" alt="猜猜我是谁图标" />
+</p>
+
 # 猜猜我是谁
 
 双人猜物种桌游的电子棋盘。14 个分类、每类 60 个物种，共用一块可点击排除的卡片棋盘。
@@ -46,8 +50,8 @@ pnpm preview  # 预览构建产物
 guess-who/
 ├── src/
 │   ├── App.tsx           # 分类/难度状态、顶栏、开牌区
-│   ├── Board.tsx         # 棋盘、洗牌与动效波心
-│   ├── Card.tsx          # 卡片与排除状态
+│   ├── Board.tsx         # 棋盘与卡片布局
+│   ├── Card.tsx          # 卡片、编号与排除状态
 │   ├── sheets.ts         # 自动发现分类清单与雪碧图
 │   ├── themes.ts         # 分类徽章与背景图映射
 │   ├── index.css         # 主题变量、牌桌与卡片样式
@@ -58,7 +62,8 @@ guess-who/
 │   ├── categories.md     # 分类与难度规则
 │   └── <id>/             # raw.png、prompt.md、list.json
 ├── tools/build-sprite.py # 原图切格与雪碧图生成
-├── docs/preview.webp
+├── public/               # favicon 与主屏图标
+├── docs/                 # README 图标与预览图
 └── .github/workflows/deploy.yml
 ```
 
