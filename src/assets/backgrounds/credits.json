@@ -1,0 +1,100 @@
+{
+  "mammals": {
+    "source": "https://images.pexels.com/photos/25403013/pexels-photo-25403013.jpeg",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "downloaded": "2026-12-05",
+    "size": "1600x1000 webp q82"
+  },
+  "dogs": {
+    "source": "https://images.pexels.com/photos/39862624/pexels-photo-39862624.jpeg?cs=srgb&dl=pexels-barnabas-davoti-31615494-39862624.jpg&fm=jpg",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "downloaded": "2026-12-05",
+    "size": "1600x1000 webp q82"
+  },
+  "cats": {
+    "source": "https://images.pexels.com/photos/19240480/pexels-photo-19240480.jpeg?cs=srgb&dl=pexels-bayram-yalcin-86843184-19240480.jpg&fm=jpg",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "downloaded": "2026-12-05",
+    "size": "1600x1000 webp q82"
+  },
+  "birds": {
+    "source": "https://images.pexels.com/photos/5432833/pexels-photo-5432833.jpeg?cs=srgb&dl=pexels-gije-5432833.jpg&fm=jpg",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "downloaded": "2026-12-05",
+    "size": "1600x1000 webp q82"
+  },
+  "fish": {
+    "source": "https://images.pexels.com/photos/39726975/pexels-photo-39726975.jpeg",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "downloaded": "2026-12-05",
+    "size": "1600x1000 webp q82"
+  },
+  "crustaceans": {
+    "source": "https://images.pexels.com/photos/30279616/pexels-photo-30279616.jpeg?cs=srgb&dl=pexels-joerg-mangelsen-337913024-30279616.jpg&fm=jpg",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "downloaded": "2026-12-05",
+    "size": "1600x1000 webp q82"
+  },
+  "sea-animals": {
+    "source": "https://images.pexels.com/photos/34155534/pexels-photo-34155534.jpeg?cs=srgb&dl=pexels-moklebust-34155534.jpg&fm=jpg",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "downloaded": "2026-12-05",
+    "size": "1600x1000 webp q82"
+  },
+  "bugs": {
+    "source": "https://images.pexels.com/photos/28458008/pexels-photo-28458008.jpeg?cs=srgb&dl=pexels-raymondpetrikk-28458008.jpg&fm=jpg",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "downloaded": "2026-12-05",
+    "size": "1600x1000 webp q82"
+  },
+  "reptiles": {
+    "source": "https://images.pexels.com/photos/38100075/pexels-photo-38100075.jpeg?cs=srgb&dl=pexels-hartonosbg-38100075.jpg&fm=jpg",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "downloaded": "2026-12-05",
+    "size": "1600x1000 webp q82"
+  },
+  "dinosaurs": {
+    "source": "https://images.pexels.com/photos/19583628/pexels-photo-19583628.jpeg",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "downloaded": "2026-12-05",
+    "size": "1600x1000 webp q82"
+  },
+  "fruits": {
+    "source": "https://images.pexels.com/photos/38949837/pexels-photo-38949837.jpeg?cs=srgb&dl=pexels-martijn-stoof-2150654344-38949837.jpg&fm=jpg",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "downloaded": "2026-12-05",
+    "size": "1600x1000 webp q82"
+  },
+  "vegetables": {
+    "source": "https://images.pexels.com/photos/33438410/pexels-photo-33438410.jpeg?cs=srgb&dl=pexels-tahir-33438410.jpg&fm=jpg",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "downloaded": "2026-12-05",
+    "size": "1600x1000 webp q82"
+  },
+  "flowers": {
+    "source": "https://images.pexels.com/photos/37804614/pexels-photo-37804614.jpeg",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "downloaded": "2026-12-05",
+    "size": "1600x1000 webp q82"
+  },
+  "trees": {
+    "source": "https://images.pexels.com/photos/25570444/pexels-photo-25570444.jpeg?cs=srgb&dl=pexels-julia-barrantes-89384909-25570444.jpg&fm=jpg",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "downloaded": "2026-12-05",
+    "size": "1600x1000 webp q82"
+  }
+}
