@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>猜猜我是谁</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <h1>猜猜我是谁</h1>
+      <label class="field">
+        分类
+        <select id="category"></select>
+      </label>
+      <div class="field">
+        难度
+        <div class="seg" id="level" role="group" aria-label="难度"></div>
+      </div>
+    </header>
+    <main id="board" class="board"></main>
+    <script src="assets/sprites/mammals.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>

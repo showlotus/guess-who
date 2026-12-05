@@ -1,0 +1,191 @@
+:root {
+  --bg: #f5efe6;
+  --card: #fffdf9;
+  --card-off: #ebe5db;
+  --line: #e6dccd;
+  --ink: #3b332b;
+  --ink-off: #a0978b;
+  --accent: #e8963c;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px 20px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+h1 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 24px;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 16px;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.seg {
+  display: flex;
+}
+
+select,
+.seg button {
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.seg button {
+  margin-left: -1px;
+  border-radius: 0;
+  transition:
+    background-color 0.2s ease-out,
+    border-color 0.2s ease-out,
+    color 0.2s ease-out;
+}
+
+.seg button:first-child {
+  margin-left: 0;
+  border-radius: 8px 0 0 8px;
+}
+
+.seg button:last-child {
+  border-radius: 0 8px 8px 0;
+}
+
+.seg button:hover {
+  background: var(--card-off);
+}
+
+.seg button[aria-pressed="true"] {
+  position: relative;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.seg button:focus-visible {
+  position: relative;
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.board {
+  --board-cols: 5;
+  --cell: min(128px, calc((100vw - 122px) / 5));
+  --gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(var(--board-cols), calc(var(--cell) + 10px));
+  gap: var(--gap);
+  justify-content: center;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 4px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  transition:
+    background-color 0.2s ease-out,
+    transform 0.2s ease-out,
+    box-shadow 0.2s ease-out;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgb(60 45 30 / 12%);
+}
+
+.card:active {
+  transform: scale(0.97);
+}
+
+.card:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.card__img {
+  width: var(--cell);
+  height: var(--cell);
+  background-image: var(--sheet);
+  background-size: calc(var(--cell) * var(--cols)) calc(var(--cell) * var(--rows));
+  background-position: calc(var(--cell) * var(--x) * -1) calc(var(--cell) * var(--y) * -1);
+  transition:
+    filter 0.2s ease-out,
+    opacity 0.2s ease-out;
+}
+
+.card__name {
+  font-size: 14px;
+  line-height: 20px;
+  transition: color 0.2s ease-out;
+}
+
+.card[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--card-off);
+}
+
+.card[aria-pressed="true"] .card__img {
+  filter: grayscale(1) brightness(0.8);
+  opacity: 0.35;
+}
+
+.card[aria-pressed="true"] .card__name {
+  color: var(--ink-off);
+}
+
+@media (max-width: 599px) {
+  .board {
+    --board-cols: 3;
+    --cell: min(112px, calc((100vw - 82px) / 3));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card__img,
+  .card__name,
+  .seg button {
+    transition: none;
+  }
+}
