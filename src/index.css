@@ -602,12 +602,6 @@ h1 {
     color 0.15s ease-out;
 }
 
-.action[data-action="manual"] {
-  border-color: color-mix(in srgb, var(--accent) 45%, #d8d3ca);
-  background: #ffffff;
-  color: var(--ui-fg);
-}
-
 .action[data-action="random"] {
   border-color: var(--accent);
   background: var(--accent);
@@ -621,10 +615,57 @@ h1 {
   color: var(--ui-fg);
 }
 
-.action[data-action="manual"][aria-pressed="true"] {
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 24%, #ffffff);
+.switch {
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 12px 0 10px;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, #ddd6ca);
+  border-radius: var(--ui-radius);
+  background: #ffffff;
   color: var(--ui-fg);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease-out,
+    border-color 0.15s ease-out;
+}
+
+.switch__track {
+  position: relative;
+  width: 28px;
+  height: 16px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ui-fg) 16%, #e6e1d8);
+  transition: background-color 0.15s ease-out;
+}
+
+.switch__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 25%);
+  transition: transform 0.15s ease-out;
+}
+
+.switch[aria-checked="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, #ffffff);
+}
+
+.switch[aria-checked="true"] .switch__track {
+  background: var(--accent);
+}
+
+.switch[aria-checked="true"] .switch__thumb {
+  transform: translateX(12px);
 }
 
 @media (hover: hover) {
@@ -645,10 +686,6 @@ h1 {
     color: var(--ui-fg);
   }
 
-  .action[data-action="manual"]:hover {
-    border-color: var(--accent);
-  }
-
   .action[data-action="random"]:hover {
     background: color-mix(in srgb, var(--accent) 85%, #ffffff);
   }
@@ -657,9 +694,18 @@ h1 {
     border-color: color-mix(in srgb, var(--accent) 60%, #d8d3ca);
     background: color-mix(in srgb, var(--accent) 26%, #ffffff);
   }
+
+  .switch:hover {
+    border-color: color-mix(in srgb, var(--accent) 55%, #d8d3ca);
+    background: color-mix(in srgb, var(--accent) 8%, #ffffff);
+  }
+
+  .switch[aria-checked="true"]:hover {
+    background: color-mix(in srgb, var(--accent) 22%, #ffffff);
+  }
 }
 
-.head :is(.dropdown__trigger, .dropdown__option, .seg button, .action):focus-visible {
+.head :is(.dropdown__trigger, .dropdown__option, .seg button, .action, .switch):focus-visible {
   outline: 2px solid color-mix(in srgb, var(--ui-fg) 70%, transparent);
   outline-offset: 2px;
 }
@@ -692,60 +738,6 @@ h1 {
   from {
     opacity: 0;
     transform: translateY(4px);
-  }
-}
-
-.draw__panel {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 10px 12px 10px 18px;
-  border: 1px dashed color-mix(in srgb, var(--accent) 65%, transparent);
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--accent) 9%, transparent);
-  animation: panel-in 0.24s ease-out both;
-}
-
-.draw__panel--out {
-  animation: panel-out 0.26s ease-in both;
-}
-
-@keyframes panel-in {
-  from {
-    opacity: 0;
-    transform: translateY(4px) scale(0.98);
-  }
-}
-
-@keyframes panel-out {
-  to {
-    opacity: 0;
-    transform: translateY(-4px) scale(0.98);
-  }
-}
-
-.draw__prompt {
-  margin: 0;
-  font-size: 14px;
-  letter-spacing: 0.06em;
-  color: var(--cream);
-}
-
-.draw__panel .action {
-  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
-  background: rgb(255 255 255 / 8%);
-  color: var(--cream);
-}
-
-.draw__panel .action:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-@media (hover: hover) {
-  .draw__panel .action:hover {
-    background: rgb(255 255 255 / 16%);
-    color: var(--cream);
   }
 }
 
@@ -836,77 +828,39 @@ h1 {
       0 16px 26px -12px rgb(0 0 0 / 60%),
       0 1px 0 rgb(255 255 255 / 90%) inset;
   }
-
-  .card--pickable:hover {
-    box-shadow:
-      0 0 0 2px var(--accent),
-      0 16px 26px -12px rgb(0 0 0 / 60%);
-  }
 }
 
 .card:active {
   transform: scale(0.97);
 }
 
-.card--pickable {
+.card--selected,
+.card--selected:hover {
   box-shadow:
-    0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent),
-    0 10px 18px -10px rgb(0 0 0 / 55%);
-  animation: card-breathe 2.2s ease-in-out infinite;
-  animation-delay: calc(var(--d) * 0.32s);
+    0 0 0 3px var(--accent),
+    0 16px 26px -12px rgb(0 0 0 / 60%);
 }
 
-@keyframes card-breathe {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-
-  50% {
-    transform: scale(1.035);
-  }
-}
-
-.board--clearing .card {
-  animation: card-out 0.36s cubic-bezier(0.4, 0, 0.7, 0.2) both;
-  animation-delay: calc(var(--d) * 0.22s);
-}
-
-@keyframes card-out {
-  to {
-    opacity: 0;
-    transform: translate(calc(var(--dx) * 110%), calc(var(--dy) * 110%)) scale(1.12);
-  }
-}
-
-.board--dealing .card {
-  animation: card-in 0.4s cubic-bezier(0.2, 0.7, 0.3, 1) both;
-  animation-delay: calc(var(--d) * 0.18s);
-}
-
-@keyframes card-in {
-  from {
-    opacity: 0;
-    transform: translate(calc(var(--dx) * -70%), calc(var(--dy) * -70%)) scale(0.9);
-  }
-}
-
-.board--canceling .card {
-  animation: card-settle 0.28s ease-out both;
-}
-
-@keyframes card-settle {
-  from {
-    transform: scale(1.025);
-  }
-
-  to {
-    transform: scale(1);
-  }
-}
-
-.board--busy {
+.card__no {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1;
+  min-width: 20px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: rgb(20 16 10 / 62%);
+  color: #f8efdc;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 700;
+  text-align: center;
   pointer-events: none;
+}
+
+.card[aria-pressed="true"] .card__no {
+  background: rgb(20 16 10 / 30%);
+  color: rgb(248 239 220 / 45%);
 }
 
 .card__img {
@@ -1085,11 +1039,10 @@ h1 {
   .card__name,
   .seg button,
   .action,
+  .switch,
+  .switch__track,
+  .switch__thumb,
   .pick,
-  .board--clearing .card,
-  .board--dealing .card,
-  .board--canceling .card,
-  .draw__panel,
   .draw__hint,
   .scene,
   .scene::before,

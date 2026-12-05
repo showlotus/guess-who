@@ -3,15 +3,14 @@ import type { Component } from "solid-js";
 
 interface CardProps {
   name: string;
+  no: number;
   x: number;
   y: number;
   bx: string;
   by: string;
-  d: number;
-  dx: number;
-  dy: number;
-  picking: boolean;
-  onPick: (name: string) => void;
+  selected: boolean;
+  excluding: boolean;
+  onSelect: (name: string) => void;
 }
 
 const Card: Component<CardProps> = (props) => {
@@ -20,27 +19,28 @@ const Card: Component<CardProps> = (props) => {
   return (
     <button
       type="button"
-      class={["card", { "card--pickable": props.picking }]}
+      class={["card", { "card--selected": props.selected }]}
       data-id={props.name}
       aria-pressed={off() ? "true" : "false"}
+      aria-current={props.selected ? "true" : undefined}
       style={{
         "--x": props.x,
         "--y": props.y,
         "--bx": props.bx,
         "--by": props.by,
-        "--d": props.d,
-        "--dx": props.dx,
-        "--dy": props.dy,
       }}
       onClick={() => {
-        if (props.picking) {
-          setOff(false);
-          props.onPick(props.name);
+        if (props.excluding) {
+          setOff((value) => !value);
           return;
         }
-        setOff((value) => !value);
+        setOff(false);
+        props.onSelect(props.name);
       }}
     >
+      <span class="card__no" aria-hidden="true">
+        {props.no}
+      </span>
       <span class="card__img" aria-hidden="true" />
       <span class="card__name">{props.name}</span>
     </button>
