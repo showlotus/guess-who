@@ -3,6 +3,7 @@ import type { Component } from "solid-js";
 import Board from "./Board";
 import { GROUPS, LEVELS, SHEETS } from "./sheets";
 import type { Level, Sheet } from "./sheets";
+import { prefetch, preload, scheduleIdle } from "./warm";
 
 const App: Component = () => {
   const [sheet, setSheet] = createSignal<Sheet>(SHEETS[0]);
@@ -17,6 +18,7 @@ const App: Component = () => {
 
   let dropdown: HTMLDivElement | undefined;
   let trigger: HTMLButtonElement | undefined;
+  let warmTimer: number | undefined;
 
   const items = createMemo(() => sheet().items.slice(0, level().count));
   const view = createMemo(() => ({ sheet: sheet(), count: level().count, round: round() }));
@@ -26,7 +28,18 @@ const App: Component = () => {
     return index < 0 ? null : { name: name!, x: index % sheet().cols, y: Math.floor(index / sheet().cols) };
   });
 
+  const warmSheet = (item: Sheet) => {
+    preload(item.image);
+    preload(item.background);
+  };
+
+  const hoverSheet = (item: Sheet) => {
+    window.clearTimeout(warmTimer);
+    warmTimer = window.setTimeout(() => warmSheet(item), 100);
+  };
+
   const chooseCategory = (next: Sheet) => {
+    window.clearTimeout(warmTimer);
     if (next.id !== sheet().id) {
       const slot = bgSlot() === "a" ? "b" : "a";
       if (slot === "a") setPhotoA(next.background ?? "");
@@ -66,9 +79,13 @@ const App: Component = () => {
     };
     document.addEventListener("keydown", onKey);
     document.addEventListener("pointerdown", onPointer);
+    const stopIdle = scheduleIdle(() => {
+      for (const item of SHEETS) prefetch(item.background);
+    });
     return () => {
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("pointerdown", onPointer);
+      stopIdle();
     };
   });
 
@@ -146,6 +163,11 @@ const App: Component = () => {
                                   data-value={item.id}
                                   data-theme={item.id}
                                   aria-selected={item.id === sheet().id ? "true" : "false"}
+                                  onPointerEnter={(event) => {
+                                    if (event.pointerType === "mouse") hoverSheet(item);
+                                  }}
+                                  onPointerLeave={() => window.clearTimeout(warmTimer)}
+                                  onFocus={() => warmSheet(item)}
                                   onClick={() => chooseCategory(item)}
                                 >
                                   <span class="dropdown__badge dropdown__badge--sm" aria-hidden="true">
